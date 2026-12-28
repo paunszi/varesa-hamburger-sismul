@@ -41,6 +41,7 @@
         <a href="#karakter">Rakit Karakter</a>
         <a href="#storyboard">Storyboard</a>
         <a href="#pencil2d">Alur Pencil2D</a>
+        <a href="#unduhan">Unduh Aset</a>
         <a href="#kelompok">Kelompok</a>
       </nav>
 
@@ -630,6 +631,7 @@
             </button>
             <h3>GIF Referensi Animasi</h3>
             <p>Versi ringan untuk melihat ritme buka-tutup mulut tanpa memutar video. Klik gambar untuk memperbesar.</p>
+            <a class="btn btn-outline btn-sm" href="uploads/animasi-varesa-pencil2d.gif" download>Unduh GIF</a>
           </article>
 
           <article class="card media-card">
@@ -667,12 +669,39 @@
             </div>
             <h3>Thumbnail &amp; Storyboard</h3>
             <p>Rapikan aset cutout rambut dan susun thumbnail video. Klik gambar untuk zoom penuh.</p>
+            <a class="btn btn-outline btn-sm" id="gimpDownloadBtn" href="uploads/thumbnail-varesa-gimp.png" download>Unduh Thumbnail</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. PROFIL KELOMPOK -->
+    <!-- 5. GUDANG ASET & UNDUHAN -->
+    <section id="unduhan" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pill pill-sage">Gudang Aset &amp; Media</span>
+            <h2>Unduh Semua Sumber &amp; Bahan</h2>
+            <p class="section-desc">
+              Semua gambar transparan, latar, bubble, teks lirik, audio reverb, sampai panduan Pencil2D siap diunduh satuan atau sekaligus dalam satu file ZIP.
+            </p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="uploads/paket-bahan-manual-pencil2d.zip" download>Unduh Semua Bahan (.ZIP &bull; 5.9 MB)</a>
+        </div>
+
+        <div class="download-filters" id="assetFilterBar" role="tablist" aria-label="Filter kategori aset">
+          <button type="button" class="chip-btn is-active" data-asset-cat="all">Semua (34)</button>
+          <button type="button" class="chip-btn" data-asset-cat="media">Media &amp; Audio (7)</button>
+          <button type="button" class="chip-btn" data-asset-cat="karakter">Karakter (12)</button>
+          <button type="button" class="chip-btn" data-asset-cat="latar">Latar &amp; Meja (5)</button>
+          <button type="button" class="chip-btn" data-asset-cat="bubble">Bubble &amp; Teks (10)</button>
+        </div>
+
+        <div class="download-grid" id="downloadGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. PROFIL KELOMPOK -->
     <section id="kelompok" class="section">
       <div class="container">
         <div class="section-head">

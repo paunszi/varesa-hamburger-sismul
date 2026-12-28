@@ -1,0 +1,102 @@
+====================================================================
+PANDUAN PAKET BAHAN MANUAL PENCIL2D — VARESA AND PAIMON (SISMUL)
+====================================================================
+
+Paket ini disusun berurutan sesuai layer Pencil2D agar tinggal
+di-import (File -> Import -> Image / Sound) tanpa ribet.
+
+--------------------------------------------------------------------
+1. PENGATURAN KANVAS & KAMERA
+--------------------------------------------------------------------
+- Ukuran Kamera : 720 x 720 px
+- Frame Rate    : 24 FPS (214 frame total = 8.92 detik)
+                  *Tips lebih cepat: pakai 12 FPS (107 frame total)
+                   karena Pencil2D otomatis menahan (hold) frame!
+- Audio         : Import file dari folder 07-audio\ terlebih dahulu
+                  (gunakan .wav untuk sinkronisasi paling presisi).
+
+--------------------------------------------------------------------
+2. URUTAN 7 LAYER PENCIL2D (BAWAH -> ATAS)
+--------------------------------------------------------------------
+1. Latar (BG)           <- folder 01-latar-bg\
+   - 12_bg_dining_real.png   (ruang makan restoran McD bokeh)
+   - 13_bg_counter_real.png  (papan menu kasir McD bokeh)
+
+2. Karakter Utama       <- folder 02-karakter-siap-pakai\
+   - 04_kucing_varesa_closed.png  (Pop Cat Varesa mulut tutup :3)
+   - 05_kucing_varesa_yawn.png    (Pop Cat Varesa mulut buka :O)
+   - 06a_paimon_cashier_idle.png  (Kasir Paimon pose 1 - senyum)
+   - 06b_paimon_cashier_react.png (Kasir Paimon pose 2 - tutup mata)
+   *Opsional jika mau merakit manual dari nol per bagian:
+    gunakan folder 03-karakter-terpisah-560x560\ (semua PNG sudah
+    sejajar di kanvas 560x560 px, jadi tinggal ditumpuk tanpa geser!).
+
+3. Meja & PC Kasir      <- folder 04-meja-depan-pos\
+   - fg_counter_dining.png   (strip meja quartz restoran)
+   - fg_counter_cashier.png  (strip meja kasir + monitor POS "M")
+   - 13b_prop_cashier_pos.png (hanya prop monitor POS terpisah)
+
+4. Bubble Chat          <- folder 05-bubble-chat\
+   - 07_bubble_empty.png
+   - 08_bubble_hamburger.png
+   - 08b_bubble_varesa_big_burger.png
+   - 08c_bubble_paimon_no_big_burger.png
+   - 09_bubble_soda.png
+
+5. Caption Lirik        <- folder 06-caption-lirik\
+   - 14_caption_i_want.png
+   - 15_caption_a_hamburger.png
+   - 16_caption_please_sir.png
+   - 17_caption_hamburger.png
+   - 18_caption_and_soda.png
+
+6. Audio Reverb         <- folder 07-audio\
+   - audio_hamburger_reverb.wav  (disarankan untuk Pencil2D)
+   - audio_hamburger_reverb.mp3  (cadangan lebih ringan)
+
+7. Kamera (Camera Layer)
+   - Ukuran 720 x 720 px (zoom beat 3-4: 1.14x, beat 7-8: 1.18x)
+
+*Folder 08-referensi\ berisi preview_kucing_varesa.png (Storyboard 8-Beat)
+ sebagai panduan posisi & urutan adegan.
+
+--------------------------------------------------------------------
+3. TABEL TIMELINE 8 BEAT (108 BPM)
+--------------------------------------------------------------------
+Beat | Waktu (detik) | Frame (24 FPS) | Frame (12 FPS) | Adegan / Bubble
+-----+---------------+----------------+----------------+-------------------------------
+  1  | 0.00 - 1.11s  | F1   - F27     | F1  - F13      | "I want" (Varesa, zoom 1.0x)
+  2  | 1.11 - 2.22s  | F28  - F53     | F14 - F27      | "a hamburger" + burger biasa
+  3  | 2.22 - 3.33s  | F54  - F80     | F28 - F40      | "please sir" (zoom 1.14x)
+  4  | 3.33 - 4.44s  | F81  - F106    | F41 - F53      | "a hamburger" + burger besar
+  5  | 4.44 - 5.55s  | F107 - F133    | F54 - F67      | Paimon #1 + tolak burger besar
+  6  | 5.55 - 6.50s  | F134 - F156    | F68 - F78      | Paimon #2 + burger normal
+  7  | 6.50 - 7.75s  | F157 - F186    | F79 - F93      | Cut riff 6.50s (:3 -> 6.64s :O)
+     |               |                |                | "hamburger" + burger biasa
+  8  | 7.75 - 8.92s  | F187 - F214    | F94 - F107     | "and soda :>" + soda -> tutup :3
+
+--------------------------------------------------------------------
+4. TIMING BUKA MULUT VARESA (:O) — LIP-SYNC EXACT
+--------------------------------------------------------------------
+Di luar rentang detik ini, gunakan gambar mulut tertutup (:3).
+
+- "I want"       : 0.14-0.32s  |  0.40-0.68s
+- "a hamburger"  : 1.08-1.28s  |  1.38-1.56s  |  1.64-1.92s
+- "please sir"   : 2.20-2.56s  |  2.74-3.04s
+- "a hamburger"  : 3.32-3.52s  |  3.60-3.78s  |  3.88-4.16s
+- "hamburger"    : 6.64-6.83s  |  6.92-7.11s  |  7.20-7.43s
+- "and soda :>"  : 7.75-7.95s  |  8.04-8.22s  |  8.32-8.54s
+  (mulai 8.54s sampai akhir 8.92s -> mulut tutup :3)
+
+--------------------------------------------------------------------
+5. TIPS CEPAT SAAT MENGERJAKAN MANUAL
+--------------------------------------------------------------------
+1. Import Audio (.wav) dulu di layer Sound supaya ketukan mudah diikuti.
+2. Setelah posisi Latar (BG) dan Meja Depan pas, klik ikon GEMBOK (Lock)
+   pada kedua layer tersebut agar tidak sengaja tergeser.
+3. Tidak perlu import ulang gambar yang sama berkali-kali — cukup
+   Copy-Paste keyframe (Ctrl+C / Ctrl+V) pada ketukan mulut berubah.
+4. Saat Bubble Chat atau Caption Lirik harus hilang, klik tombol
+   "Blank Keyframe" (hapus isi keyframe di titik tersebut).
+5. Untuk referensi langsung, file proyek 7-layer yang sudah jadi juga
+   tersedia di folder Desktop\Pencil2dani\varesa-hamburger-sismul.pclx.

@@ -763,6 +763,7 @@
   // GIMP thumbnail / storyboard toggle
   const gimpPreviewImg = $("gimpPreviewImg");
   const gimpZoomBtn = $("gimpZoomBtn");
+  const gimpDownloadBtn = $("gimpDownloadBtn");
   const gimpMeta = $("gimpMeta");
   document.querySelectorAll("[data-gimpview]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -775,16 +776,134 @@
         gimpPreviewImg.alt = "Storyboard 8-Beat Varesa Hamburger";
         gimpZoomBtn.dataset.src = "uploads/preview_kucing_varesa.png";
         gimpZoomBtn.dataset.title = "Storyboard 8-Beat (Preview Animasi)";
+        if (gimpDownloadBtn) {
+          gimpDownloadBtn.href = "uploads/preview_kucing_varesa.png";
+          gimpDownloadBtn.textContent = "Unduh Storyboard";
+        }
         gimpMeta.textContent = "8 Beat \u2022 Storyboard";
       } else {
         gimpPreviewImg.src = "uploads/thumbnail-varesa-gimp.png";
         gimpPreviewImg.alt = "Thumbnail GIMP Varesa Hamburger";
         gimpZoomBtn.dataset.src = "uploads/thumbnail-varesa-gimp.png";
         gimpZoomBtn.dataset.title = "Thumbnail GIMP (1280\u00d7720)";
+        if (gimpDownloadBtn) {
+          gimpDownloadBtn.href = "uploads/thumbnail-varesa-gimp.png";
+          gimpDownloadBtn.textContent = "Unduh Thumbnail";
+        }
         gimpMeta.textContent = "1280\u00d7720 \u2022 Thumbnail";
       }
     });
   });
+
+  // Downloadable Asset Hub Manifest
+  const DOWNLOAD_ASSETS = [
+    // Media & Audio (7)
+    { cat: "media", tag: "Kdenlive", pill: "pill-plum", title: "Video Final Preview", file: "kucing-varesa-hamburger.mp4", src: "uploads/kucing-varesa-hamburger.mp4", ext: "MP4", kind: "file" },
+    { cat: "media", tag: "Pencil2D", pill: "pill-teal", title: "Animasi GIF Ringan", file: "animasi-varesa-pencil2d.gif", src: "uploads/animasi-varesa-pencil2d.gif", ext: "GIF", kind: "image" },
+    { cat: "media", tag: "Audacity", pill: "pill-mustard", title: "Audio Reverb (MP3)", file: "audio-hamburger-reverb.mp3", src: "uploads/audio-hamburger-reverb.mp3", ext: "MP3", kind: "file" },
+    { cat: "media", tag: "Audacity", pill: "pill-mustard", title: "Audio Reverb (WAV)", file: "audio-hamburger-reverb.wav", src: "uploads/audio-hamburger-reverb.wav", ext: "WAV", kind: "file" },
+    { cat: "media", tag: "GIMP", pill: "pill-sage", title: "Thumbnail 1280x720", file: "thumbnail-varesa-gimp.png", src: "uploads/thumbnail-varesa-gimp.png", ext: "PNG", kind: "cover" },
+    { cat: "media", tag: "Referensi", pill: "pill-teal", title: "Storyboard 8-Beat Sheet", file: "preview_kucing_varesa.png", src: "uploads/preview_kucing_varesa.png", ext: "PNG", kind: "cover" },
+    { cat: "media", tag: "Panduan", pill: "pill-plum", title: "Panduan Manual Pencil2D", file: "CARA-PAKAI-PENCIL2D.txt", src: "uploads/CARA-PAKAI-PENCIL2D.txt", ext: "TXT", kind: "file" },
+    // Karakter (12)
+    { cat: "karakter", tag: "Siap Pakai", pill: "pill-rose", title: "Varesa Mulut Tutup (:3)", file: "04_kucing_varesa_closed.png", src: "uploads/assets/04_kucing_varesa_closed.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Siap Pakai", pill: "pill-rose", title: "Varesa Mulut Buka (:O)", file: "05_kucing_varesa_yawn.png", src: "uploads/assets/05_kucing_varesa_yawn.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Siap Pakai", pill: "pill-teal", title: "Paimon Idle + Topi", file: "06a_paimon_cashier_idle.png", src: "uploads/assets/06a_paimon_cashier_idle.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Siap Pakai", pill: "pill-teal", title: "Paimon React + Topi", file: "06b_paimon_cashier_react.png", src: "uploads/assets/06b_paimon_cashier_react.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Layer 560", pill: "pill-rose", title: "Base Pop Cat Tutup", file: "varesa_cat_closed_base.png", src: "uploads/assets/varesa_cat_closed_base.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Layer 560", pill: "pill-rose", title: "Base Pop Cat Buka", file: "varesa_cat_open_base.png", src: "uploads/assets/varesa_cat_open_base.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Layer 560", pill: "pill-rose", title: "Rambut & Telinga (Tutup)", file: "varesa_wig_only.png", src: "uploads/assets/varesa_wig_only.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Layer 560", pill: "pill-rose", title: "Rambut & Telinga (Buka)", file: "varesa_wig_open.png", src: "uploads/assets/varesa_wig_open.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Layer 560", pill: "pill-teal", title: "Stiker Paimon Idle Polos", file: "paimon_idle_base.png", src: "uploads/assets/paimon_idle_base.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Layer 560", pill: "pill-teal", title: "Topi & Headset (Idle)", file: "paimon_idle_cap.png", src: "uploads/assets/paimon_idle_cap.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Layer 560", pill: "pill-teal", title: "Stiker Paimon React Polos", file: "paimon_react_base.png", src: "uploads/assets/paimon_react_base.png", ext: "PNG", kind: "image" },
+    { cat: "karakter", tag: "Layer 560", pill: "pill-teal", title: "Topi & Headset (React)", file: "paimon_react_cap.png", src: "uploads/assets/paimon_react_cap.png", ext: "PNG", kind: "image" },
+    // Latar & Meja (5)
+    { cat: "latar", tag: "Latar BG", pill: "pill-sage", title: "BG Restoran McD (Bokeh)", file: "bg_dining.jpg", src: "uploads/assets/bg_dining.jpg", ext: "JPG", kind: "cover" },
+    { cat: "latar", tag: "Latar BG", pill: "pill-sage", title: "BG Menu Kasir (Bokeh)", file: "bg_counter.jpg", src: "uploads/assets/bg_counter.jpg", ext: "JPG", kind: "cover" },
+    { cat: "latar", tag: "Depan", pill: "pill-plum", title: "Meja Depan Restoran", file: "fg_counter_dining.png", src: "uploads/assets/fg_counter_dining.png", ext: "PNG", kind: "image" },
+    { cat: "latar", tag: "Depan", pill: "pill-plum", title: "Meja & PC Kasir POS", file: "fg_counter_cashier.png", src: "uploads/assets/fg_counter_cashier.png", ext: "PNG", kind: "image" },
+    { cat: "latar", tag: "Prop", pill: "pill-plum", title: "Monitor POS Hitam (M)", file: "13b_prop_cashier_pos.png", src: "uploads/assets/13b_prop_cashier_pos.png", ext: "PNG", kind: "image" },
+    // Bubble & Teks (10)
+    { cat: "bubble", tag: "Bubble", pill: "pill-mustard", title: "Bubble Chat Kosong", file: "07_bubble_empty.png", src: "uploads/assets/07_bubble_empty.png", ext: "PNG", kind: "image" },
+    { cat: "bubble", tag: "Bubble", pill: "pill-mustard", title: "Bubble Burger Normal", file: "08_bubble_hamburger.png", src: "uploads/assets/08_bubble_hamburger.png", ext: "PNG", kind: "image" },
+    { cat: "bubble", tag: "Bubble", pill: "pill-mustard", title: "Bubble Burger Besar", file: "08b_bubble_varesa_big_burger.png", src: "uploads/assets/08b_bubble_varesa_big_burger.png", ext: "PNG", kind: "image" },
+    { cat: "bubble", tag: "Bubble", pill: "pill-mustard", title: "Bubble Tolak Besar", file: "08c_bubble_paimon_no_big_burger.png", src: "uploads/assets/08c_bubble_paimon_no_big_burger.png", ext: "PNG", kind: "image" },
+    { cat: "bubble", tag: "Bubble", pill: "pill-mustard", title: "Bubble Kaleng Soda", file: "09_bubble_soda.png", src: "uploads/assets/09_bubble_soda.png", ext: "PNG", kind: "image" },
+    { cat: "bubble", tag: "Caption", pill: "pill-plum", title: "Teks \"I want\"", file: "14_caption_i_want.png", src: "uploads/assets/14_caption_i_want.png", ext: "PNG", kind: "image" },
+    { cat: "bubble", tag: "Caption", pill: "pill-plum", title: "Teks \"a hamburger\"", file: "15_caption_a_hamburger.png", src: "uploads/assets/15_caption_a_hamburger.png", ext: "PNG", kind: "image" },
+    { cat: "bubble", tag: "Caption", pill: "pill-plum", title: "Teks \"please sir\"", file: "16_caption_please_sir.png", src: "uploads/assets/16_caption_please_sir.png", ext: "PNG", kind: "image" },
+    { cat: "bubble", tag: "Caption", pill: "pill-plum", title: "Teks \"hamburger\"", file: "17_caption_hamburger.png", src: "uploads/assets/17_caption_hamburger.png", ext: "PNG", kind: "image" },
+    { cat: "bubble", tag: "Caption", pill: "pill-plum", title: "Teks \"and soda :>\"", file: "18_caption_and_soda.png", src: "uploads/assets/18_caption_and_soda.png", ext: "PNG", kind: "image" }
+  ];
+
+  const downloadGrid = $("downloadGrid");
+  function renderDownloadAssets(cat) {
+    if (!downloadGrid) return;
+    const filtered = cat === "all" ? DOWNLOAD_ASSETS : DOWNLOAD_ASSETS.filter((item) => item.cat === cat);
+    downloadGrid.innerHTML = "";
+    filtered.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "card dl-card";
+
+      const head = document.createElement("div");
+      head.className = "dl-head";
+      head.innerHTML = `<span class="pill ${item.pill}">${item.tag}</span><span class="mono-meta">${item.ext}</span>`;
+      card.appendChild(head);
+
+      if (item.kind === "file") {
+        const box = document.createElement("div");
+        box.className = "dl-thumb dl-thumb-file";
+        box.innerHTML = `<span class="dl-ext">.${item.ext}</span>`;
+        card.appendChild(box);
+      } else {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dl-thumb" + (item.kind === "cover" ? " dl-thumb-cover" : "");
+        btn.setAttribute("aria-label", `Perbesar ${item.title}`);
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.title;
+        img.loading = "lazy";
+        btn.appendChild(img);
+        btn.addEventListener("click", () => {
+          openLightbox(item.src, `${item.title} (${item.file})`);
+        });
+        card.appendChild(btn);
+      }
+
+      const title = document.createElement("div");
+      title.className = "dl-title";
+      title.textContent = item.title;
+      card.appendChild(title);
+
+      const fileLabel = document.createElement("div");
+      fileLabel.className = "dl-file";
+      fileLabel.textContent = item.file;
+      card.appendChild(fileLabel);
+
+      const actions = document.createElement("div");
+      actions.className = "dl-actions";
+      const dlLink = document.createElement("a");
+      dlLink.className = "btn btn-outline btn-sm";
+      dlLink.href = item.src;
+      dlLink.setAttribute("download", item.file);
+      dlLink.textContent = `Unduh ${item.ext}`;
+      actions.appendChild(dlLink);
+      card.appendChild(actions);
+
+      downloadGrid.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll("[data-asset-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-asset-cat]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderDownloadAssets(btn.dataset.assetCat);
+    });
+  });
+
+  renderDownloadAssets("all");
 
   // Lightbox
   const lightbox = $("lightbox");

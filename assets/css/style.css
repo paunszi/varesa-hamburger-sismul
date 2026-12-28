@@ -1265,7 +1265,106 @@ button, input {
   height: 36px;
 }
 
-/* 4. Group Profile */
+/* 5. Downloadable Asset Hub */
+.download-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dl-card {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dl-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background-color: var(--checker-b);
+  background-image: repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%);
+  background-size: 16px 16px;
+}
+
+button.dl-thumb {
+  cursor: zoom-in;
+}
+
+.dl-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.dl-thumb-cover img {
+  object-fit: cover;
+  padding: 0;
+}
+
+.dl-thumb-file {
+  background: var(--surface-soft);
+  background-image: none;
+  color: var(--ink);
+  gap: 4px;
+  align-content: center;
+}
+
+.dl-ext {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--teal-text);
+  background: var(--teal-soft);
+  border: 1.5px solid var(--teal-border);
+  border-radius: 7px;
+  padding: 4px 10px;
+}
+
+.dl-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dl-file {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.dl-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 6. Group Profile */
 .group-editor {
   padding: 18px;
   margin-bottom: 18px;
@@ -1461,6 +1560,7 @@ button, input {
     grid-template-columns: 1fr;
   }
 
+  .download-grid,
   .storyboard-grid,
   .role-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1486,6 +1586,7 @@ button, input {
   }
 
   .editor-grid,
+  .download-grid,
   .storyboard-grid,
   .role-grid,
   .preset-row {

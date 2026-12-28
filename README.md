@@ -11,7 +11,7 @@ Live URL: https://paunszi.github.io/varesa-hamburger-sismul/
 - **Rakit Karakter & Teknik Layer** — simulasi interaktif penyusunan layer **Pop Cat Varesa** dan **Kasir Paimon** (preset langkah `1 → 4`, toggle per layer, klik panggung untuk `"Pop!"` / ganti ekspresi, dan **efek suara interaktif Web Audio**).
 - **Storyboard 8-Beat** — 8 panel adegan lengkap dengan waktu/frame, klik untuk zoom, dan tombol **Putar Beat**.
 - **Alur Pencil2D (7 Layer)** — gambaran susunan timeline proyek `varesa-hamburger-sismul.pclx`, **tips cepat kerja di Pencil2D**, beserta referensi **GIF Pencil2D**, **Audio Reverb Audacity**, dan **Thumbnail / Storyboard GIMP**.
-- **Profil Kelompok** — pembagian 4 peran (**Pencil2D / Animasi**, Audacity, Kdenlive, GIMP) dengan fitur **Edit Nama Kelompok** yang tersimpan di `localStorage`.
+- **Profil Kelompok** — pembagian 4 peran (**Pencil2D / Animasi**, Audacity, Kdenlive, GIMP) dengan fitur **Edit Nama Kelompok** (tersimpan di `localStorage`) dan **Salin Link Kelompok** yang membawa nama kelompok & anggota lewat parameter URL (`?g=&n=&p=&a=&k=&m=`).
 
 ## Struktur File
 

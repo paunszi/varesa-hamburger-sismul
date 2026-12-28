@@ -6,12 +6,21 @@
 
   const DEFAULT_GROUP = {
     groupName: "Kelompok Praktikum SISMUL",
-    groupNote: "Pembagian 4 tugas praktikum Sistem Multimedia dalam satu proyek video pendek. Nama anggota bisa diedit langsung & tersimpan di browser ini.",
+    groupNote: "Pembagian 4 tugas praktikum Sistem Multimedia dalam satu proyek video pendek. Nama anggota tersimpan di browser ini dan ikut terbawa saat kamu klik Salin Link Kelompok.",
     pencil: "Anggota Animasi (belum diisi)",
     audacity: "Anggota Audacity (belum diisi)",
     kdenlive: "Anggota Kdenlive (belum diisi)",
     gimp: "Anggota GIMP (belum diisi)"
   };
+
+  const URL_PARAM_MAP = [
+    ["g", "groupName"],
+    ["n", "groupNote"],
+    ["p", "pencil"],
+    ["a", "audacity"],
+    ["k", "kdenlive"],
+    ["m", "gimp"]
+  ];
 
   const BUBBLE_MAP = {
     varesa: {
@@ -233,23 +242,82 @@
     };
   })();
 
-  // Copy link button
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+  }
+
+  function hasCustomGroupProfile(profile) {
+    return URL_PARAM_MAP.some(([, key]) => {
+      const val = (profile[key] || "").trim();
+      return val !== "" && val !== DEFAULT_GROUP[key];
+    });
+  }
+
+  function buildShareUrl(profile, hashOverride) {
+    try {
+      const url = new URL(window.location.href);
+      URL_PARAM_MAP.forEach(([param, key]) => {
+        const val = (profile[key] || "").trim().slice(0, 120);
+        if (val && val !== DEFAULT_GROUP[key]) {
+          url.searchParams.set(param, val);
+        } else {
+          url.searchParams.delete(param);
+        }
+      });
+      if (typeof hashOverride === "string") {
+        url.hash = hashOverride;
+      }
+      return url.toString();
+    } catch (err) {
+      return window.location.href;
+    }
+  }
+
+  function syncBrowserUrl(profile) {
+    try {
+      const nextUrl = buildShareUrl(profile, window.location.hash);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", nextUrl);
+      }
+    } catch (err) {
+      // Ignore history errors on restricted protocols
+    }
+  }
+
+  function readProfileFromUrl() {
+    const out = {};
+    try {
+      const params = new URLSearchParams(window.location.search);
+      URL_PARAM_MAP.forEach(([param, key]) => {
+        const raw = params.get(param);
+        if (raw && raw.trim()) {
+          out[key] = raw.trim().slice(0, 120);
+        }
+      });
+    } catch (err) {
+      // Ignore URL parse errors
+    }
+    return out;
+  }
+
+  // Copy link button (topbar — carries group params if customized)
   const copyLinkBtn = $("copyLinkBtn");
   if (copyLinkBtn) {
     copyLinkBtn.addEventListener("click", async () => {
-      const url = window.location.href;
+      const url = buildShareUrl(groupProfile, window.location.hash);
+      const carriesGroup = hasCustomGroupProfile(groupProfile);
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(url);
-        } else {
-          const temp = document.createElement("textarea");
-          temp.value = url;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand("copy");
-          document.body.removeChild(temp);
-        }
-        showToast("Link halaman disalin!");
+        await copyTextToClipboard(url);
+        showToast(carriesGroup ? "Link disalin (membawa nama kelompok)!" : "Link halaman disalin!");
       } catch (err) {
         showToast("Gagal menyalin otomatis. Salin dari address bar.");
       }
@@ -786,12 +854,30 @@
   }
 
   const editGroupBtn = $("editGroupBtn");
+  const shareGroupLinkBtn = $("shareGroupLinkBtn");
   const groupEditorForm = $("groupEditorForm");
   const cancelGroupBtn = $("cancelGroupBtn");
   const resetGroupBtn = $("resetGroupBtn");
 
-  let groupProfile = loadGroupProfile();
+  const urlGroupOverrides = readProfileFromUrl();
+  let groupProfile = { ...loadGroupProfile(), ...urlGroupOverrides };
+  if (Object.keys(urlGroupOverrides).length > 0) {
+    saveGroupProfile(groupProfile);
+  }
   renderGroupProfile(groupProfile);
+
+  if (shareGroupLinkBtn) {
+    shareGroupLinkBtn.addEventListener("click", async () => {
+      const url = buildShareUrl(groupProfile, "#kelompok");
+      const carriesGroup = hasCustomGroupProfile(groupProfile);
+      try {
+        await copyTextToClipboard(url);
+        showToast(carriesGroup ? "Link kelompok disalin! Nama ikut terbawa." : "Link disalin! Isi nama dulu agar ikut terbawa.");
+      } catch (err) {
+        showToast("Gagal menyalin otomatis. Salin dari address bar.");
+      }
+    });
+  }
 
   if (editGroupBtn && groupEditorForm) {
     editGroupBtn.addEventListener("click", () => {
@@ -818,6 +904,7 @@
     resetGroupBtn.addEventListener("click", () => {
       groupProfile = { ...DEFAULT_GROUP };
       saveGroupProfile(groupProfile);
+      syncBrowserUrl(groupProfile);
       renderGroupProfile(groupProfile);
       groupEditorForm.classList.add("is-hidden");
       showToast("Profil kelompok dikembalikan ke default.");
@@ -836,9 +923,10 @@
         gimp: $("inputMemberGimp").value.trim() || DEFAULT_GROUP.gimp
       };
       saveGroupProfile(groupProfile);
+      syncBrowserUrl(groupProfile);
       renderGroupProfile(groupProfile);
       groupEditorForm.classList.add("is-hidden");
-      showToast("Nama kelompok tersimpan di browser!");
+      showToast("Nama kelompok tersimpan! Klik Salin Link untuk bagikan ke teman.");
     });
   }
 

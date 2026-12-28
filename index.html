@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varesa vs Paimon — I Want A Hamburger! | SISMUL Studio</title>
+    <meta name="description" content="Animasi meme Pop Cat Varesa vs Kasir Paimon (I Want A Hamburger!) — Karya Praktikum Sistem Multimedia (Pencil2D, Audacity, Kdenlive, GIMP).">
+    <meta property="og:title" content="Varesa vs Paimon — I Want A Hamburger!">
+    <meta property="og:description" content="Karya Praktikum Sistem Multimedia: Animasi 2D Pencil2D, Audio Reverb Audacity, Video Editing Kdenlive, dan Thumbnail GIMP.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="uploads/thumbnail-varesa-gimp.png">
+    <link rel="icon" type="image/png" href="uploads/assets/06a_paimon_cashier_idle.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="ambient-glow glow-pink" aria-hidden="true"></div>
+    <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+
+    <!-- Sticky Navbar -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="#video" class="brand">
+                <img src="uploads/assets/04_kucing_varesa_closed.png" alt="Logo Pop Cat Varesa" class="brand-avatar">
+                <span class="brand-text">
+                    <strong>Varesa vs Paimon</strong>
+                    <small>SISMUL Studio • Praktikum Multimedia</small>
+                </span>
+            </a>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="#video">Video</a>
+                <a href="#karya">4 Karya</a>
+                <a href="#aset">Aset Cutout</a>
+                <a href="#menu">Menu Kasir</a>
+            </nav>
+            <button type="button" class="btn btn-share" id="btnShareLink">
+                <span>🔗</span> Bagikan Link
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Video Theater -->
+        <section id="video" class="hero container">
+            <div class="hero-grid">
+                <div class="hero-info">
+                    <div class="eyebrow">
+                        <span class="dot"></span>
+                        Tugas Praktikum Sistem Multimedia
+                    </div>
+                    <h1 class="hero-title">
+                        I Want A <span class="text-gold">Hamburger!</span><br>
+                        <span class="text-pink">Varesa</span> <span class="vs-small">vs</span> <span class="text-cyan">Paimon</span>
+                    </h1>
+                    <p class="hero-desc">
+                        Animasi meme bergaya <em>Pop Cat</em> dengan rambut, tanduk, telinga sapi &amp; lonceng resmi Varesa yang memesan burger raksasa ke kasir McDonald's Paimon—lengkap dengan lip-sync ketukan 108 BPM dan audio <strong>Hall Reverb</strong>.
+                    </p>
+                    <div class="spec-badges">
+                        <span class="badge">24 FPS • 8.92s</span>
+                        <span class="badge">108 BPM Hall Reverb</span>
+                        <span class="badge">720×720 HD</span>
+                        <span class="badge">4 Aplikasi Sismul</span>
+                    </div>
+                    <div class="hero-actions">
+                        <button type="button" class="btn btn-primary" id="btnHeroPlay">▶ Putar Video</button>
+                        <a href="uploads/kucing-varesa-hamburger.mp4" download="varesa-vs-paimon-hamburger.mp4" class="btn btn-secondary">⬇ Unduh MP4</a>
+                    </div>
+                </div>
+
+                <div class="theater-card">
+                    <div class="video-frame">
+                        <video
+                            id="heroVideo"
+                            controls
+                            loop
+                            playsinline
+                            preload="metadata"
+                            poster="uploads/thumbnail-varesa-gimp.png"
+                        >
+                            <source src="uploads/kucing-varesa-hamburger.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung pemutar video HTML5.
+                        </video>
+                    </div>
+                    <div class="beat-bar" id="beatBar" aria-label="Navigasi 8 beat animasi">
+                        <button type="button" class="beat-pill active" data-time="0.00">
+                            <span class="beat-time">0.00s</span>
+                            <span class="beat-label">I want</span>
+                        </button>
+                        <button type="button" class="beat-pill" data-time="1.11">
+                            <span class="beat-time">1.11s</span>
+                            <span class="beat-label">a hamburger</span>
+                        </button>
+                        <button type="button" class="beat-pill" data-time="2.22">
+                            <span class="beat-time">2.22s</span>
+                            <span class="beat-label">please sir</span>
+                        </button>
+                        <button type="button" class="beat-pill" data-time="3.33">
+                            <span class="beat-time">3.33s</span>
+                            <span class="beat-label">big burger!</span>
+                        </button>
+                        <button type="button" class="beat-pill" data-time="4.44">
+                            <span class="beat-time">4.44s</span>
+                            <span class="beat-label">Paimon: 🚫</span>
+                        </button>
+                        <button type="button" class="beat-pill" data-time="5.55">
+                            <span class="beat-time">5.55s</span>
+                            <span class="beat-label">Paimon: Normal</span>
+                        </button>
+                        <button type="button" class="beat-pill" data-time="6.64">
+                            <span class="beat-time">6.64s</span>
+                            <span class="beat-label">hamburger</span>
+                        </button>
+                        <button type="button" class="beat-pill" data-time="7.75">
+                            <span class="beat-time">7.75s</span>
+                            <span class="beat-label">and soda :&gt;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Karya Praktikum SISMUL -->
+        <section id="karya" class="section container">
+            <div class="section-head">
+                <div>
+                    <h2>4 Karya Praktikum <span class="text-pink">SISMUL</span></h2>
+                    <p>Gabungan alur produksi konten dari animasi 2D, audio remix, video compositing, hingga thumbnail.</p>
+                </div>
+                <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter aplikasi">
+                    <button type="button" class="filter-pill active" data-filter="all">Semua</button>
+                    <button type="button" class="filter-pill" data-filter="Pencil2D">Pencil2D</button>
+                    <button type="button" class="filter-pill" data-filter="Audacity">Audacity</button>
+                    <button type="button" class="filter-pill" data-filter="Kdenlive">Kdenlive</button>
+                    <button type="button" class="filter-pill" data-filter="GIMP">GIMP</button>
+                </div>
+            </div>
+
+            <div class="karya-grid" id="karyaGrid">
+                <!-- Pencil2D -->
+                <article class="karya-card" data-app="Pencil2D">
+                    <div class="karya-media zoomable" data-src="uploads/animasi-varesa-pencil2d.gif" data-title="Animasi 2D Pencil2D (GIF Loop)" data-caption="Proyek asli Pencil2D 7 layer • 214 frame • 24 FPS (.pclx) diekspor menjadi GIF 360×360 @ 12 FPS.">
+                        <img src="uploads/animasi-varesa-pencil2d.gif" alt="Animasi GIF Pop Cat Varesa Pencil2D" loading="lazy">
+                        <span class="media-zoom-hint">🔍 Perbesar</span>
+                    </div>
+                    <div class="karya-body">
+                        <span class="app-tag tag-pencil">Pencil2D • Animasi 2D</span>
+                        <h3>Animasi Pop Cat Varesa (Loop GIF)</h3>
+                        <p>Disusun dalam proyek asli <code>.pclx</code> berisi 7 layer terpisah (Background, Karakter, Meja Konter &amp; PC, Bubble Chat, Subtitle, Audio, Kamera 720×720).</p>
+                        <div class="karya-meta">
+                            <span>7 Layer</span>
+                            <span>214 Frame</span>
+                            <span>24 FPS</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Audacity -->
+                <article class="karya-card" data-app="Audacity">
+                    <div class="karya-media audio-stage">
+                        <div class="eq-bars" id="eqBars" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                        <button type="button" class="btn-audio-toggle" id="btnAudacityToggle">
+                            <span id="audacityIcon">▶</span>
+                            <span id="audacityLabel">Putar Audio Reverb</span>
+                        </button>
+                        <p class="audio-sub">Pogo — Forget (01:02.95–01:11.85) • Remix Edit</p>
+                        <audio id="audacityAudio" src="uploads/audio-hamburger-reverb.mp3" preload="metadata"></audio>
+                    </div>
+                    <div class="karya-body">
+                        <span class="app-tag tag-audacity">Audacity • Audio Editing</span>
+                        <h3>Audio Hamburger Clip + Hall Reverb</h3>
+                        <p>Potongan tepat 4 bar pada tempo 108 BPM yang diberi sentuhan efek Hall Reverb, penguatan bass hangat, high-shelf udara, fade in/out, dan limiter.</p>
+                        <div class="karya-meta">
+                            <span>Hall Reverb</span>
+                            <span>Bass +2.5dB</span>
+                            <span>High-Shelf +1.8dB</span>
+                            <span>108 BPM</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Kdenlive -->
+                <article class="karya-card" data-app="Kdenlive">
+                    <div class="karya-media zoomable" data-src="uploads/preview_kucing_varesa.png" data-title="Kdenlive — Storyboard 8 Beat" data-caption="Komposit multi-layer 720×720 @ 24 FPS: latar foto McDonald's bokeh asli, PC kasir POS logo M, lip-sync suku kata, dan cut tepat di akhir riff musik (6.50s).">
+                        <img src="uploads/preview_kucing_varesa.png" alt="Preview 8 Beat Video Editing Kdenlive" loading="lazy">
+                        <span class="media-zoom-hint">🔍 Perbesar</span>
+                    </div>
+                    <div class="karya-body">
+                        <span class="app-tag tag-kdenlive">Kdenlive • Video Editing</span>
+                        <h3>Komposit Multi-Layer &amp; Sinkronisasi Beat</h3>
+                        <p>Penggabungan latar McDonald's asli efek bokeh, meja konter kuarsa, PC kasir POS, dua state stiker Paimon, gelembung burger, dan mux audio reverb.</p>
+                        <div class="karya-meta">
+                            <span>Cut @ 6.50s</span>
+                            <span>24 FPS H.264</span>
+                            <a href="#video" class="link-inline" id="btnJumpVideo">Tonton MP4 ↑</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- GIMP -->
+                <article class="karya-card" data-app="GIMP">
+                    <div class="karya-media zoomable" data-src="uploads/thumbnail-varesa-gimp.png" data-title="GIMP — Thumbnail YouTube (1280×720)" data-caption="Desain thumbnail bergaya meme dengan foto McDonald's asli, sunburst rays, vignette, outline stiker putih Varesa & Paimon, serta tipografi kontras tinggi.">
+                        <img src="uploads/thumbnail-varesa-gimp.png" alt="Thumbnail YouTube Varesa vs Paimon GIMP" loading="lazy">
+                        <span class="media-zoom-hint">🔍 Perbesar</span>
+                    </div>
+                    <div class="karya-body">
+                        <span class="app-tag tag-gimp">GIMP • Foto &amp; Grafis</span>
+                        <h3>Thumbnail YouTube Varesa vs Paimon</h3>
+                        <p>Komposisi 1280×720 dengan latar foto restoran, sinar sunburst kuning, outline stiker putih tajam, badge VS, dan teks Impact berstroke tebal.</p>
+                        <div class="karya-meta">
+                            <span>1280×720 PNG</span>
+                            <span>Cutout &amp; Masking</span>
+                            <a href="uploads/thumbnail-varesa-gimp.png" download="thumbnail-varesa-vs-paimon.png" class="link-inline">Unduh PNG ⬇</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Galeri Aset Terpisah -->
+        <section id="aset" class="section container">
+            <div class="section-head">
+                <div>
+                    <h2>Galeri <span class="text-cyan">Aset Cutout</span> (Behind the Scenes)</h2>
+                    <p>Semua karakter, gelembung chat, dan properti dipisah transparan supaya rapi saat disusun berlapis. Klik untuk melihat detail!</p>
+                </div>
+            </div>
+
+            <div class="asset-grid">
+                <button type="button" class="asset-card zoomable" data-src="uploads/assets/04_kucing_varesa_closed.png" data-title="Pop Cat Varesa (:3 Tutup)" data-caption="Pop Cat transparan dengan potongan resmi rambut, tanduk, telinga sapi & lonceng emas Varesa.">
+                    <div class="checker-box"><img src="uploads/assets/04_kucing_varesa_closed.png" alt="Pop Cat Varesa tutup mulut" loading="lazy"></div>
+                    <span>Pop Cat Varesa :3</span>
+                </button>
+                <button type="button" class="asset-card zoomable" data-src="uploads/assets/05_kucing_varesa_yawn.png" data-title="Pop Cat Varesa (:O Buka)" data-caption="Pose buka mulut lebar untuk lip-sync suku kata — poni pink tetap tajam tanpa menutupi rongga mulut.">
+                    <div class="checker-box"><img src="uploads/assets/05_kucing_varesa_yawn.png" alt="Pop Cat Varesa buka mulut" loading="lazy"></div>
+                    <span>Pop Cat Varesa :O</span>
+                </button>
+                <button type="button" class="asset-card zoomable" data-src="uploads/assets/06a_paimon_cashier_idle.png" data-title="Paimon Kasir #1 (Idle)" data-caption="Stiker resmi Paimon dengan topi M & headset kasir McDonald's.">
+                    <div class="checker-box"><img src="uploads/assets/06a_paimon_cashier_idle.png" alt="Paimon kasir idle" loading="lazy"></div>
+                    <span>Paimon Kasir Idle</span>
+                </button>
+                <button type="button" class="asset-card zoomable" data-src="uploads/assets/06b_paimon_cashier_react.png" data-title="Paimon Kasir #2 (React)" data-caption="Pose kedua Paimon saat hanya tersedia burger ukuran normal.">
+                    <div class="checker-box"><img src="uploads/assets/06b_paimon_cashier_react.png" alt="Paimon kasir react" loading="lazy"></div>
+                    <span>Paimon Kasir React</span>
+                </button>
+                <button type="button" class="asset-card zoomable" data-src="uploads/assets/08b_bubble_varesa_big_burger.png" data-title="Bubble Burger Raksasa" data-caption="Permintaan awal Varesa: burger menara super besar!">
+                    <div class="checker-box"><img src="uploads/assets/08b_bubble_varesa_big_burger.png" alt="Bubble burger raksasa Varesa" loading="lazy"></div>
+                    <span>Bubble Burger Raksasa</span>
+                </button>
+                <button type="button" class="asset-card zoomable" data-src="uploads/assets/08c_bubble_paimon_no_big_burger.png" data-title="Bubble Ditolak 🚫" data-caption="Balasan Paimon #1: burger raksasa tidak tersedia di menu.">
+                    <div class="checker-box"><img src="uploads/assets/08c_bubble_paimon_no_big_burger.png" alt="Bubble tolak burger raksasa" loading="lazy"></div>
+                    <span>Bubble Ditolak 🚫</span>
+                </button>
+                <button type="button" class="asset-card zoomable" data-src="uploads/assets/13b_prop_cashier_pos.png" data-title="PC Kasir POS Logo M" data-caption="Properti terminal layar sentuh kasir + mesin struk mini yang diletakkan di atas meja kuarsa.">
+                    <div class="checker-box"><img src="uploads/assets/13b_prop_cashier_pos.png" alt="Properti PC kasir POS logo M" loading="lazy"></div>
+                    <span>PC Kasir POS &ldquo;M&rdquo;</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Menu Kasir Paimon (Interactive Fun Section) -->
+        <section id="menu" class="section container">
+            <div class="section-head">
+                <div>
+                    <h2>Menu Kasir <span class="text-gold">Paimon (McD)</span></h2>
+                    <p>Mini simulasi database menu dari tema cerita animasi. Coba klik tombol <strong>Pesan</strong> di bawah!</p>
+                </div>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-card menu-soldout">
+                    <div class="menu-top">
+                        <span class="menu-emoji" aria-hidden="true">🍔</span>
+                        <span class="status-pill pill-red">🚫 HABIS</span>
+                    </div>
+                    <h3>Big Tower Burger Varesa</h3>
+                    <p>Burger menara super tinggi request spesial dari Varesa.</p>
+                    <div class="menu-footer">
+                        <strong class="menu-price">Rp 99.000</strong>
+                        <button type="button" class="btn btn-menu btn-menu-no" data-quote="Paimon: &ldquo;Maaf ya! Burger raksasa gitu nggak ada di menu, adanya burger normal doang!&rdquo; 🚫" data-tone="error">Pesan</button>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-top">
+                        <span class="menu-emoji" aria-hidden="true">🍔</span>
+                        <span class="status-pill pill-green">TERSEDIA</span>
+                    </div>
+                    <h3>Hamburger Normal</h3>
+                    <p>Roti wijen lembut, beef patty juicy, keju leleh &amp; selada segar.</p>
+                    <div class="menu-footer">
+                        <strong class="menu-price">Rp 25.000</strong>
+                        <button type="button" class="btn btn-menu" data-quote="Paimon: &ldquo;Nah, kalau hamburger normal siap dibuatkan! Tunggu sebentar ya~&rdquo; ✨" data-tone="ok">Pesan</button>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-top">
+                        <span class="menu-emoji" aria-hidden="true">🥤</span>
+                        <span class="status-pill pill-green">TERSEDIA</span>
+                    </div>
+                    <h3>Soda Dingin</h3>
+                    <p>Minuman soda kaleng super segar, pasangan wajib hamburger.</p>
+                    <div class="menu-footer">
+                        <strong class="menu-price">Rp 12.000</strong>
+                        <button type="button" class="btn btn-menu" data-quote="Varesa: &ldquo;...and soda :&gt;&rdquo; — Segarnya pas banget buat nemenin burger! 🥤" data-tone="info">Pesan</button>
+                    </div>
+                </div>
+
+                <div class="menu-card menu-featured">
+                    <div class="menu-top">
+                        <span class="menu-emoji" aria-hidden="true">🍔🥤</span>
+                        <span class="status-pill pill-gold">★ FAVORIT</span>
+                    </div>
+                    <h3>Paket Hamburger + Soda :&gt;</h3>
+                    <p>Kombo final pilihan Varesa setelah ditolak kasir Paimon.</p>
+                    <div class="menu-footer">
+                        <strong class="menu-price">Rp 34.000</strong>
+                        <button type="button" class="btn btn-menu btn-menu-gold" data-quote="Paimon: &ldquo;Sip! 1 Paket Hamburger + Soda :&gt; meluncur! Total Rp 34.000 ya!&rdquo; 🎉" data-tone="gold">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p><strong>Varesa vs Paimon — SISMUL Studio</strong> • Tugas Praktikum Sistem Multimedia (Pencil2D, Audacity, Kdenlive, GIMP)</p>
+            <p class="footer-sub">Kredit: Karakter resmi Genshin Impact (HoYoverse) • Meme Pop Cat • Audio: Pogo — Forget (Reverb Edit) • Foto latar: Wikimedia Commons</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3 id="lightboxTitle">Preview Aset</h3>
+                <button type="button" class="modal-close" id="btnCloseLightbox" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="lightbox-body">
+                <div class="lightbox-stage">
+                    <img id="lightboxImg" src="" alt="">
+                </div>
+                <p id="lightboxCaption" class="lightbox-caption"></p>
+            </div>
+            <div class="modal-footer">
+                <a href="#" download id="lightboxDownload" class="btn btn-secondary">⬇ Unduh Gambar</a>
+                <button type="button" class="btn btn-primary" id="btnCloseLightboxFooter">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

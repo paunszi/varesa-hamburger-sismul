@@ -1,4 +1,4 @@
-# Varesa vs Paimon — "I Want A Hamburger!" (SISMUL Studio)
+# Varesa and Paimon — "I Want A Hamburger!" (SISMUL Studio)
 
 Website statis siap-hosting (GitHub Pages) yang menampilkan animasi meme **Pop Cat Varesa vs Kasir Paimon** beserta 4 hasil tugas praktikum **Sistem Multimedia (SISMUL)**:
 

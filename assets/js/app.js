@@ -2,11 +2,12 @@
   "use strict";
 
   const STORAGE_KEY = "sismul_varesa_group_profile_v1";
+  const THEME_KEY = "sismul_theme_v1";
 
   const DEFAULT_GROUP = {
     groupName: "Kelompok Praktikum SISMUL",
     groupNote: "Pembagian 4 tugas praktikum Sistem Multimedia dalam satu proyek video pendek. Nama anggota bisa diedit langsung & tersimpan di browser ini.",
-    pencil: "Saya (Bagian Pencil2D)",
+    pencil: "Anggota Animasi (belum diisi)",
     audacity: "Anggota Audacity (belum diisi)",
     kdenlive: "Anggota Kdenlive (belum diisi)",
     gimp: "Anggota GIMP (belum diisi)"
@@ -101,6 +102,137 @@
     el.classList.toggle("is-hidden", Boolean(hidden));
   }
 
+  // Theme Toggle (Light / Dark)
+  const themeToggleBtn = $("themeToggleBtn");
+  const themeToggleLabel = $("themeToggleLabel");
+  const themeIconMoon = $("themeIconMoon");
+  const themeIconSun = $("themeIconSun");
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    if (themeToggleLabel) {
+      themeToggleLabel.textContent = isDark ? "Mode Terang" : "Mode Gelap";
+    }
+    toggleHidden(themeIconMoon, isDark);
+    toggleHidden(themeIconSun, !isDark);
+  }
+
+  let currentTheme = "light";
+  try {
+    currentTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+  } catch (err) {
+    currentTheme = "light";
+  }
+  applyTheme(currentTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      applyTheme(currentTheme);
+      try {
+        localStorage.setItem(THEME_KEY, currentTheme);
+      } catch (err) {
+        // Ignore storage errors
+      }
+      showToast(currentTheme === "dark" ? "Mode gelap diaktifkan." : "Mode terang diaktifkan.");
+    });
+  }
+
+  // Interactive Web Audio Synthesizer (zero external audio files)
+  const SoundFX = (() => {
+    let ctx = null;
+    let enabled = true;
+
+    function getCtx() {
+      if (!enabled) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!ctx) ctx = new AudioCtx();
+      if (ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    function playSweep(type, fStart, fEnd, dur, vol, delay = 0) {
+      const c = getCtx();
+      if (!c) return;
+      try {
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(fStart, now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, fEnd), now + dur);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (err) {
+        // Silently ignore audio errors
+      }
+    }
+
+    return {
+      isEnabled: () => enabled,
+      setEnabled: (flag) => { enabled = Boolean(flag); },
+      popOpen: () => {
+        const jitter = 0.94 + Math.random() * 0.12;
+        playSweep("sine", 185 * jitter, 580 * jitter, 0.072, 0.16);
+      },
+      popClose: () => {
+        const jitter = 0.95 + Math.random() * 0.10;
+        playSweep("triangle", 340 * jitter, 170 * jitter, 0.055, 0.11);
+      },
+      toggleOn: () => {
+        playSweep("triangle", 440, 660, 0.075, 0.10);
+      },
+      toggleOff: () => {
+        playSweep("triangle", 300, 195, 0.065, 0.08);
+      },
+      bubble: () => {
+        playSweep("sine", 290, 620, 0.085, 0.12);
+      },
+      switchChar: (char) => {
+        if (char === "varesa") {
+          playSweep("triangle", 523.25, 523.25, 0.07, 0.08, 0);
+          playSweep("triangle", 659.25, 659.25, 0.09, 0.08, 0.06);
+        } else {
+          playSweep("sine", 659.25, 659.25, 0.06, 0.08, 0);
+          playSweep("sine", 783.99, 783.99, 0.06, 0.08, 0.05);
+          playSweep("sine", 1046.5, 1046.5, 0.10, 0.08, 0.10);
+        }
+      },
+      paimonPose: (pose) => {
+        if (pose === "idle") {
+          playSweep("sine", 880, 1108.73, 0.09, 0.08);
+        } else {
+          playSweep("triangle", 500, 360, 0.11, 0.10);
+        }
+      },
+      preset: (stepIdx) => {
+        const notes = [392, 493.88, 587.33, 783.99];
+        const count = Math.min(stepIdx + 1, notes.length);
+        for (let i = 0; i < count; i++) {
+          playSweep("triangle", notes[i], notes[i] * 1.02, 0.075, 0.07, i * 0.045);
+        }
+      },
+      reset: () => {
+        playSweep("sine", 520, 310, 0.10, 0.09);
+      }
+    };
+  })();
+
   // Copy link button
   const copyLinkBtn = $("copyLinkBtn");
   if (copyLinkBtn) {
@@ -180,11 +312,29 @@
     });
   });
 
+  // Storyboard jump buttons -> smooth scroll to preview & play beat
+  document.querySelectorAll(".sb-jump").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = parseFloat(btn.dataset.jump || "0");
+      const previewSection = $("preview");
+      if (previewSection) {
+        previewSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (video) {
+        video.currentTime = target;
+        video.play().catch(() => {});
+        updateClockAndBeat();
+      }
+    });
+  });
+
   // Avatar / Layer Studio
   const stageViewport = $("stageViewport");
   const popBadge = $("popBadge");
+  const popFx = $("popFx");
   const stageLabel = $("stageLabel");
   const stageHint = $("stageHint");
+  const soundToggleBtn = $("soundToggleBtn");
   const quickActionBtn = $("quickActionBtn");
   const resetStudioBtn = $("resetStudioBtn");
   const presetRow = $("presetRow");
@@ -193,6 +343,31 @@
   const paimonControls = $("paimonControls");
 
   let popPulseTimer = null;
+  let popFxTimer = null;
+
+  function showPopFx(text) {
+    if (!popFx) return;
+    popFx.textContent = text;
+    popFx.classList.remove("is-hidden");
+    popFx.style.animation = "none";
+    void popFx.offsetWidth;
+    popFx.style.animation = "";
+    clearTimeout(popFxTimer);
+    popFxTimer = setTimeout(() => {
+      popFx.classList.add("is-hidden");
+    }, 390);
+  }
+
+  if (soundToggleBtn) {
+    soundToggleBtn.addEventListener("click", () => {
+      const next = !SoundFX.isEnabled();
+      SoundFX.setEnabled(next);
+      soundToggleBtn.textContent = next ? "Suara: ON" : "Suara: OFF";
+      soundToggleBtn.setAttribute("aria-pressed", next ? "true" : "false");
+      if (next) SoundFX.toggleOn();
+      showToast(next ? "Efek suara studio dinyalakan." : "Efek suara studio dimatikan.");
+    });
+  }
 
   function triggerPopPulse() {
     if (!stageViewport) return;
@@ -209,7 +384,7 @@
     if (!presetRow) return;
     const list = PRESETS[state.activeChar];
     presetRow.innerHTML = "";
-    list.forEach((preset) => {
+    list.forEach((preset, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "preset-btn" + (state.activePreset === preset.id ? " is-active" : "");
@@ -218,6 +393,8 @@
         preset.apply(state);
         state.activePreset = preset.id;
         triggerPopPulse();
+        showPopFx(`Step ${idx + 1}!`);
+        SoundFX.preset(idx);
         renderStudio();
       });
       presetRow.appendChild(btn);
@@ -369,6 +546,7 @@
     tab.addEventListener("click", () => {
       state.activeChar = tab.dataset.char;
       state.activePreset = state.activeChar === "varesa" ? "v4" : "p4";
+      SoundFX.switchChar(state.activeChar);
       renderStudio();
     });
   });
@@ -378,9 +556,18 @@
     if (state.activeChar === "varesa") {
       state.vOpen = !state.vOpen;
       state.activePreset = "";
+      if (state.vOpen) {
+        SoundFX.popOpen();
+        showPopFx("Pop!");
+      } else {
+        SoundFX.popClose();
+        showPopFx("Blup");
+      }
     } else {
       state.pPose = state.pPose === "idle" ? "react" : "idle";
       state.activePreset = "";
+      SoundFX.paimonPose(state.pPose);
+      showPopFx(state.pPose === "idle" ? "Senyum!" : "Hmm...");
     }
     triggerPopPulse();
     renderStudio();
@@ -419,6 +606,8 @@
         state.pBubble = "nobig";
         state.activePreset = "p4";
       }
+      SoundFX.reset();
+      showPopFx("Reset!");
       renderStudio();
       showToast("Layer di-reset ke susunan awal.");
     });
@@ -437,7 +626,19 @@
     el.addEventListener("change", () => {
       state[key] = el.checked;
       state.activePreset = "";
-      if (key === "vOpen") triggerPopPulse();
+      if (key === "vOpen") {
+        triggerPopPulse();
+        if (el.checked) {
+          SoundFX.popOpen();
+          showPopFx("Pop!");
+        } else {
+          SoundFX.popClose();
+          showPopFx("Blup");
+        }
+      } else {
+        if (el.checked) SoundFX.toggleOn();
+        else SoundFX.toggleOff();
+      }
       renderStudio();
     });
   });
@@ -446,6 +647,8 @@
     btn.addEventListener("click", () => {
       state.vBubble = btn.dataset.vbubble;
       state.activePreset = "";
+      if (state.vBubble === "none") SoundFX.toggleOff();
+      else SoundFX.bubble();
       renderStudio();
     });
   });
@@ -462,6 +665,8 @@
     el.addEventListener("change", () => {
       state[key] = el.checked;
       state.activePreset = "";
+      if (el.checked) SoundFX.toggleOn();
+      else SoundFX.toggleOff();
       renderStudio();
     });
   });
@@ -471,6 +676,8 @@
       state.pPose = btn.dataset.ppose;
       state.activePreset = "";
       triggerPopPulse();
+      SoundFX.paimonPose(state.pPose);
+      showPopFx(state.pPose === "idle" ? "Senyum!" : "Hmm...");
       renderStudio();
     });
   });
@@ -479,6 +686,8 @@
     btn.addEventListener("click", () => {
       state.pBubble = btn.dataset.pbubble;
       state.activePreset = "";
+      if (state.pBubble === "none") SoundFX.toggleOff();
+      else SoundFX.bubble();
       renderStudio();
     });
   });
@@ -550,6 +759,9 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { ...DEFAULT_GROUP };
       const parsed = JSON.parse(raw);
+      if (parsed.pencil === "Saya (Bagian Pencil2D)") {
+        parsed.pencil = DEFAULT_GROUP.pencil;
+      }
       return { ...DEFAULT_GROUP, ...parsed };
     } catch (err) {
       return { ...DEFAULT_GROUP };

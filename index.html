@@ -8,6 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("sismul_theme_v1") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -30,17 +39,30 @@
       <nav class="topnav" aria-label="Navigasi utama">
         <a href="#preview">Preview</a>
         <a href="#karakter">Rakit Karakter</a>
+        <a href="#storyboard">Storyboard</a>
         <a href="#pencil2d">Alur Pencil2D</a>
         <a href="#kelompok">Kelompok</a>
       </nav>
 
-      <button type="button" class="btn btn-outline btn-sm" id="copyLinkBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        Salin Link
-      </button>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="themeToggleBtn" aria-label="Ubah mode gelap atau terang">
+          <svg id="themeIconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" class="is-hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="themeToggleLabel">Mode Gelap</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="copyLinkBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Salin Link
+        </button>
+      </div>
     </div>
   </header>
 
@@ -49,7 +71,6 @@
     <section id="preview" class="section section-hero">
       <div class="container">
         <div class="hero-header">
-          <span class="pill pill-teal">Gambaran Tugas &bull; Bagian Pencil2D</span>
           <h1 class="hero-title">Varesa Minta Hamburger</h1>
           <p class="hero-lead">
             Karena pengerjaan manual di <strong>Pencil2D</strong> baru dilanjutkan nanti, halaman ini jadi gambaran santai untuk teman kelompok: hasil sementara, cara menyusun layer karakter <em>Pop Cat Varesa</em> &amp; <em>Kasir Paimon</em>, sampai pembagian tugas 4 aplikasi.
@@ -207,11 +228,15 @@
               <!-- Bubbles -->
               <img id="layerBubbleVaresa" class="stage-bubble stage-bubble-varesa is-hidden" src="uploads/assets/08_bubble_hamburger.png" alt="Bubble chat Varesa" style="z-index: 4;">
               <img id="layerBubblePaimon" class="stage-bubble stage-bubble-paimon is-hidden" src="uploads/assets/08c_bubble_paimon_no_big_burger.png" alt="Bubble chat Paimon" style="z-index: 4;">
+
+              <!-- Tactile Pop FX -->
+              <span class="pop-fx is-hidden" id="popFx" aria-hidden="true">Pop!</span>
             </div>
 
             <div class="stage-toolbar">
               <span class="stage-hint" id="stageHint">Klik panggung untuk "Pop!" (:3 &harr; :O)</span>
               <div class="stage-btns">
+                <button type="button" class="btn btn-outline btn-sm" id="soundToggleBtn" aria-pressed="true">Suara: ON</button>
                 <button type="button" class="btn btn-primary btn-sm" id="quickActionBtn">Pop! Mulut (:O)</button>
                 <button type="button" class="btn btn-outline btn-sm" id="resetStudioBtn">Reset</button>
               </div>
@@ -371,7 +396,132 @@
       </div>
     </section>
 
-    <!-- 3. ALUR PENCIL2D & MEDIA REFERENSI -->
+    <!-- 3. STORYBOARD 8-BEAT -->
+    <section id="storyboard" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pill pill-mustard">Storyboard 8-Beat</span>
+            <h2>Papan Cerita &amp; Pembagian Frame</h2>
+            <p class="section-desc">
+              Urutan 8 potongan adegan utama @ 24 FPS sebagai panduan menyusun keyframe dan transisi di Pencil2D.
+            </p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-outline btn-sm zoom-trigger" data-src="uploads/preview_kucing_varesa.png" data-title="Storyboard 8-Beat (Sheet Penuh)">Lihat Sheet Penuh</button>
+            <a class="btn btn-outline btn-sm" href="uploads/preview_kucing_varesa.png" download>Unduh Sheet PNG</a>
+          </div>
+        </div>
+
+        <div class="storyboard-grid">
+          <article class="card sb-card">
+            <button type="button" class="sb-thumb zoom-trigger" data-src="uploads/assets/sb_01.jpg" data-title="Panel 01 — &quot;I want&quot; (0.00–1.11s)">
+              <img src="uploads/assets/sb_01.jpg" alt="Storyboard panel 1: I want" loading="lazy">
+            </button>
+            <div class="sb-meta">
+              <span class="mono-tag">01</span>
+              <span class="mono-meta">0.00&ndash;1.11s &bull; F1&ndash;27</span>
+            </div>
+            <h3>&ldquo;I want&rdquo;</h3>
+            <p>Zoom 1.0&times;, Pop Cat Varesa di latar restoran.</p>
+            <button type="button" class="btn btn-outline btn-sm sb-jump" data-jump="0.00">Putar Beat</button>
+          </article>
+
+          <article class="card sb-card">
+            <button type="button" class="sb-thumb zoom-trigger" data-src="uploads/assets/sb_02.jpg" data-title="Panel 02 — &quot;a hamburger&quot; (1.11–2.22s)">
+              <img src="uploads/assets/sb_02.jpg" alt="Storyboard panel 2: a hamburger" loading="lazy">
+            </button>
+            <div class="sb-meta">
+              <span class="mono-tag">02</span>
+              <span class="mono-meta">1.11&ndash;2.22s &bull; F28&ndash;53</span>
+            </div>
+            <h3>&ldquo;a hamburger&rdquo;</h3>
+            <p>Zoom 1.0&times;, muncul bubble burger biasa.</p>
+            <button type="button" class="btn btn-outline btn-sm sb-jump" data-jump="1.11">Putar Beat</button>
+          </article>
+
+          <article class="card sb-card">
+            <button type="button" class="sb-thumb zoom-trigger" data-src="uploads/assets/sb_03.jpg" data-title="Panel 03 — &quot;please sir&quot; (2.22–3.33s)">
+              <img src="uploads/assets/sb_03.jpg" alt="Storyboard panel 3: please sir" loading="lazy">
+            </button>
+            <div class="sb-meta">
+              <span class="mono-tag">03</span>
+              <span class="mono-meta">2.22&ndash;3.33s &bull; F54&ndash;80</span>
+            </div>
+            <h3>&ldquo;please sir&rdquo;</h3>
+            <p>Zoom 1.14&times; mendekat, tanpa bubble.</p>
+            <button type="button" class="btn btn-outline btn-sm sb-jump" data-jump="2.22">Putar Beat</button>
+          </article>
+
+          <article class="card sb-card">
+            <button type="button" class="sb-thumb zoom-trigger" data-src="uploads/assets/sb_04.jpg" data-title="Panel 04 — &quot;a hamburger&quot; besar (3.33–4.44s)">
+              <img src="uploads/assets/sb_04.jpg" alt="Storyboard panel 4: a hamburger besar" loading="lazy">
+            </button>
+            <div class="sb-meta">
+              <span class="mono-tag">04</span>
+              <span class="mono-meta">3.33&ndash;4.44s &bull; F81&ndash;106</span>
+            </div>
+            <h3>&ldquo;a hamburger&rdquo;</h3>
+            <p>Zoom 1.14&times;, bubble burger besar Varesa.</p>
+            <button type="button" class="btn btn-outline btn-sm sb-jump" data-jump="3.33">Putar Beat</button>
+          </article>
+
+          <article class="card sb-card">
+            <button type="button" class="sb-thumb zoom-trigger" data-src="uploads/assets/sb_05.jpg" data-title="Panel 05 — Paimon #1 tolak burger besar (4.44–5.55s)">
+              <img src="uploads/assets/sb_05.jpg" alt="Storyboard panel 5: Paimon tolak burger besar" loading="lazy">
+            </button>
+            <div class="sb-meta">
+              <span class="mono-tag">05</span>
+              <span class="mono-meta">4.44&ndash;5.55s &bull; F107&ndash;133</span>
+            </div>
+            <h3>Paimon #1</h3>
+            <p>Cut kasir, Paimon Idle + tolak burger besar.</p>
+            <button type="button" class="btn btn-outline btn-sm sb-jump" data-jump="4.44">Putar Beat</button>
+          </article>
+
+          <article class="card sb-card">
+            <button type="button" class="sb-thumb zoom-trigger" data-src="uploads/assets/sb_06.jpg" data-title="Panel 06 — Paimon #2 burger normal (5.55–6.50s)">
+              <img src="uploads/assets/sb_06.jpg" alt="Storyboard panel 6: Paimon burger normal" loading="lazy">
+            </button>
+            <div class="sb-meta">
+              <span class="mono-tag">06</span>
+              <span class="mono-meta">5.55&ndash;6.50s &bull; F134&ndash;156</span>
+            </div>
+            <h3>Paimon #2</h3>
+            <p>Paimon React + tawarkan burger normal.</p>
+            <button type="button" class="btn btn-outline btn-sm sb-jump" data-jump="5.55">Putar Beat</button>
+          </article>
+
+          <article class="card sb-card">
+            <button type="button" class="sb-thumb zoom-trigger" data-src="uploads/assets/sb_07.jpg" data-title="Panel 07 — &quot;hamburger&quot; downbeat (6.50–7.75s)">
+              <img src="uploads/assets/sb_07.jpg" alt="Storyboard panel 7: hamburger downbeat" loading="lazy">
+            </button>
+            <div class="sb-meta">
+              <span class="mono-tag">07</span>
+              <span class="mono-meta">6.50&ndash;7.75s &bull; F157&ndash;186</span>
+            </div>
+            <h3>&ldquo;hamburger&rdquo;</h3>
+            <p>Cut riff 6.50s (4 frame :3), buka :O pas 6.64s.</p>
+            <button type="button" class="btn btn-outline btn-sm sb-jump" data-jump="6.50">Putar Beat</button>
+          </article>
+
+          <article class="card sb-card">
+            <button type="button" class="sb-thumb zoom-trigger" data-src="uploads/assets/sb_08.jpg" data-title="Panel 08 — &quot;and soda :&gt;&quot; (7.75–8.92s)">
+              <img src="uploads/assets/sb_08.jpg" alt="Storyboard panel 8: and soda" loading="lazy">
+            </button>
+            <div class="sb-meta">
+              <span class="mono-tag">08</span>
+              <span class="mono-meta">7.75&ndash;8.92s &bull; F187&ndash;214</span>
+            </div>
+            <h3>&ldquo;and soda :&gt;&rdquo;</h3>
+            <p>3 ketukan akhir + bubble soda, tutup :3.</p>
+            <button type="button" class="btn btn-outline btn-sm sb-jump" data-jump="7.75">Putar Beat</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ALUR PENCIL2D & MEDIA REFERENSI -->
     <section id="pencil2d" class="section">
       <div class="container">
         <div class="section-head">
@@ -454,6 +604,20 @@
           </div>
         </div>
 
+        <div class="card tips-card">
+          <div class="tips-head">
+            <span class="pill pill-teal">Tips Cepat</span>
+            <h3>Tips Cepat Kerja di Pencil2D</h3>
+          </div>
+          <ol class="tips-list">
+            <li><strong>Pakai teknik Cutout PNG + Copy-Paste Keyframe:</strong> tidak perlu menggambar ulang 214 frame. Cukup siapkan PNG transparan (:3, :O, Paimon Idle/React), lalu duplikat keyframe di ketukan yang berubah.</li>
+            <li><strong>Import audio terlebih dahulu:</strong> masukkan file MP3 reverb ke layer Sound paling awal agar letak beat &amp; perpindahan mulut langsung terlihat jelas di timeline.</li>
+            <li><strong>Gunakan 12 FPS atau keyframe pas vokal saja:</strong> di Pencil2D, cukup taruh keyframe pada detik vokal membuka/menutup mulut (frame antaranya otomatis di-hold).</li>
+            <li><strong>Kunci (Lock) layer BG &amp; Meja Depan:</strong> setelah posisi latar dan counter quartz pas, klik ikon gembok supaya tidak sengaja tergeser saat menata karakter.</li>
+            <li><strong>Pisah Bubble &amp; Caption + pakai Blank Keyframe:</strong> saat bubble atau teks harus menghilang, tambahkan <em>Blank Keyframe</em> daripada menghapus gambar satu per satu.</li>
+          </ol>
+        </div>
+
         <div class="media-strip">
           <article class="card media-card">
             <div class="media-head">
@@ -532,7 +696,7 @@
               <input type="text" id="inputGroupNote" placeholder="Contoh: Kelas TI-2B • Semester 4">
             </label>
             <label class="field">
-              <span>Pencil2D (Bagian Saya)</span>
+              <span>Pencil2D (Animasi)</span>
               <input type="text" id="inputMemberPencil" placeholder="Nama / NIM">
             </label>
             <label class="field">
@@ -556,10 +720,10 @@
         </form>
 
         <div class="role-grid">
-          <article class="card role-card role-card-mine">
+          <article class="card role-card">
             <div class="role-head">
               <span class="role-num mono-meta">01</span>
-              <span class="pill pill-rose">Bagian Saya</span>
+              <span class="pill pill-teal">Animasi</span>
             </div>
             <h3>Pencil2D</h3>
             <p class="role-member" id="memberPencil">Belum diisi</p>
